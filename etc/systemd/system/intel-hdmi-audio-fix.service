@@ -1,0 +1,12 @@
+[Unit]
+Description=Suspend and resume to fix HDMI audio
+After=graphical.target
+Wants=graphical.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 10
+ExecStart=/usr/sbin/rtcwake -m mem -s 3
+
+[Install]
+WantedBy=graphical.target
